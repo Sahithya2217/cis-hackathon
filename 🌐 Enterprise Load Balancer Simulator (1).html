@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<!-- saved from url=(1794)https://storage-bucket-creao-user-upload-production.s3.us-west-2.amazonaws.com/workspaces/wRFAqGXDHt8TcN3Ax6J7TSHt1Tf6OXZW/63fbb51d-e28c-4696-b488-9be4d998811c/files/load_balancer_simulator.html?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAQKPIMEBPZWLFYTQO%2F20260403%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260403T082704Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjELj%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJGMEQCID8DEu%2BoGTupUrm%2Fy%2BJeZY1mJUmYaWPlhsj1AcBENGwwAiAjUUX8DI0gBKrsPAzq6mOE2vloE7LQeMSkxascmDl2USqABAiB%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDAyMjQ5OTA0MTM3NSIMMpqlSd%2FTcGYYDsgCKtQD%2FOZNg6dt3Ll%2B78HqlBW2pjO%2Bpx2KpVUsFwa3xsa4bkuk2F9I%2FEvtEzrHAB0fU5mv6W%2B0FeSpA9njg7vcjVopGQ3sMeQDUFeF6Fvc2PuNvj%2F%2FLZXAtow%2BdGw3MOUFP3l%2BkS5So35i%2BPMzRg5TZa3ZDs6HgeOmQ%2B7fClnwXSVkkNuj1UPryEY%2BHJsTKgb7Pax9RsUxSc5QwYnAUMigTs76RcXrs5o1lWG2nVAzaBxA%2FQpvmmRkbQTur9VaZGw%2FUn%2F9hFcSwdkCKU0dD11jXGHi9wgdXcDtjUdZNwb7ZJiaKxSzdMRmgGd0EYzH3ZfcGwAaZeHknWvTuo%2F416UZhSKfQyYyPqV5GGIJxEJHqC3ExjUP9WV%2Fh%2Fr%2Bk3Njy%2BXymZgvWeWmVYp8v9hBapHUulyFd6vvqPLdifAvo%2FPMVRJRB4L3hxY8eUfW%2BfAY37yBveSUZKtcBF9dpNTj4E%2FrLeOQHWPhi2OlD%2FjzJ%2Fsw9nV1tt%2BFlW7k6z%2BpYjoE2dJOVnrTEd3JaTj1GN1NGAmoAtx7lt8vCM2en8xM3Hmex1yvazBzoi%2FM454%2FKA3IAzjsxBQ0s74CFbXifIHAfBghIsHNJoFEc%2FkqafNt5nvLKAS3N%2FnXyTMDMNrqvc4GOqYBA3J7QbCTOsJU8sHHwbyn4qhql%2BE9MbJH8Jftg%2BxyBlUvAMpoJCQsZOd3pDIfA%2BF5CyV3FI6MHsi9ixZFvCwRAOdS5oGdAkHD1Qz%2BNAFZ6PhwVvVEhuNl%2F%2F0eCIbVgUSh%2FdteJsv1Tmi37KU7N8uurt9VFDHkfbwvSvZR56%2FZ9L3FYnHoRA78Btt5E08xEMwUV2BXhjUGSo6w0Y9sZ2DcbgKUey4e1A%3D%3D&X-Amz-Signature=0a9e68ea142a187f36795aa7e1500f679a1ecb8d40ee0a044d38347a6a028527&X-Amz-SignedHeaders=host&response-content-disposition=inline&x-amz-checksum-mode=ENABLED&x-id=GetObject -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌐 Enterprise Load Balancer Simulator</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --panel: #111827;
+    --card: #1a2235;
+    --border: #1e3a5f;
+    --accent: #00d4ff;
+    --green: #00ff88;
+    --red: #ff4444;
+    --orange: #ffaa00;
+    --purple: #a855f7;
+    --yellow: #fbbf24;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --success: #10b981;
+    --danger: #ef4444;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #0d1b2e 0%, #162032 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,212,255,0.15);
+  }
+  header h1 { font-size: 1.4rem; color: var(--accent); letter-spacing: 2px; }
+  header h1 span { color: var(--green); }
+  .header-stats { display: flex; gap: 24px; }
+  .hstat { text-align: center; }
+  .hstat-val { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+  .hstat-lbl { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ── Layout ── */
+  .layout { display: grid; grid-template-columns: 280px 1fr; gap: 0; height: calc(100vh - 65px); }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 16px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+
+  .ctrl-group { background: var(--card); border-radius: 10px; padding: 14px; border: 1px solid var(--border); }
+  .ctrl-group h3 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin-bottom: 12px; }
+
+  label { font-size: 0.78rem; color: var(--muted); display: block; margin-bottom: 4px; }
+  select, input[type=range], input[type=number] {
+    width: 100%; background: #0d1624; color: var(--text);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 6px 10px; font-size: 0.82rem; margin-bottom: 10px;
+  }
+  input[type=range] { padding: 4px 0; cursor: pointer; accent-color: var(--accent); }
+  .range-val { font-size: 0.75rem; color: var(--accent); float: right; margin-top: -8px; margin-bottom: 6px; }
+
+  .btn {
+    width: 100%; padding: 9px; border-radius: 8px; border: none;
+    cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    letter-spacing: 0.5px; transition: all 0.2s; margin-bottom: 8px;
+  }
+  .btn-primary { background: linear-gradient(135deg, #0066cc, #00aaff); color: #fff; }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,170,255,0.4); }
+  .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+  .btn-success:hover { box-shadow: 0 4px 12px rgba(16,185,129,0.4); }
+  .btn-danger  { background: linear-gradient(135deg, #dc2626, #ef4444); color: #fff; }
+  .btn-danger:hover  { box-shadow: 0 4px 12px rgba(239,68,68,0.4); }
+  .btn-warn    { background: linear-gradient(135deg, #d97706, #f59e0b); color: #fff; }
+  .btn-warn:hover    { box-shadow: 0 4px 12px rgba(245,158,11,0.4); }
+  .btn-purple  { background: linear-gradient(135deg, #7c3aed, #a855f7); color: #fff; }
+  .btn-purple:hover  { box-shadow: 0 4px 12px rgba(168,85,247,0.4); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+
+  /* ── Main ── */
+  .main { display: flex; flex-direction: column; overflow: hidden; }
+
+  /* ── Tab Bar ── */
+  .tabs {
+    display: flex; background: var(--panel); border-bottom: 1px solid var(--border);
+    padding: 0 16px; gap: 4px;
+  }
+  .tab {
+    padding: 12px 20px; font-size: 0.8rem; cursor: pointer; border: none;
+    background: transparent; color: var(--muted); border-bottom: 3px solid transparent;
+    transition: all 0.2s; letter-spacing: 0.5px;
+  }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab:hover:not(.active) { color: var(--text); }
+
+  .tab-content { flex: 1; overflow-y: auto; padding: 16px; display: none; }
+  .tab-content.active { display: block; }
+
+  /* ── Server Grid ── */
+  .server-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+
+  .server-card {
+    background: var(--card); border-radius: 12px; padding: 16px;
+    border: 1px solid var(--border); transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .server-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--green); transition: background 0.3s;
+  }
+  .server-card.overloaded::before { background: var(--orange); }
+  .server-card.breached::before  { background: var(--red); animation: pulse-red 1s infinite; }
+  .server-card.offline::before   { background: var(--muted); }
+  .server-card.recovering::before { background: var(--purple); animation: pulse-purple 1.5s infinite; }
+
+  @keyframes pulse-red    { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  @keyframes pulse-purple { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+  .server-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .server-name { font-weight: 700; font-size: 0.9rem; }
+  .server-badge {
+    font-size: 0.6rem; padding: 3px 8px; border-radius: 20px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .badge-online    { background: rgba(0,255,136,0.15); color: var(--green); border: 1px solid var(--green); }
+  .badge-overloaded{ background: rgba(255,170,0,0.15);  color: var(--orange); border: 1px solid var(--orange); }
+  .badge-breached  { background: rgba(255,68,68,0.15);  color: var(--red);    border: 1px solid var(--red); animation: pulse-red 1s infinite; }
+  .badge-offline   { background: rgba(100,116,139,0.15);color: var(--muted);  border: 1px solid var(--muted); }
+  .badge-recovering{ background: rgba(168,85,247,0.15); color: var(--purple); border: 1px solid var(--purple); }
+
+  .server-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .s-stat { text-align: center; }
+  .s-stat-val { font-size: 1.1rem; font-weight: 700; }
+  .s-stat-lbl { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; }
+
+  .load-bar-wrap { margin-bottom: 10px; }
+  .load-bar-label { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; }
+  .load-bar-track { height: 8px; background: #0d1624; border-radius: 4px; overflow: hidden; }
+  .load-bar-fill  { height: 100%; border-radius: 4px; transition: width 0.4s, background 0.4s; }
+
+  .server-actions { display: flex; gap: 6px; }
+  .s-btn {
+    flex: 1; padding: 5px; border-radius: 6px; border: none; cursor: pointer;
+    font-size: 0.65rem; font-weight: 600; transition: all 0.2s;
+  }
+  .s-btn-breach { background: rgba(239,68,68,0.2); color: var(--red); border: 1px solid var(--red); }
+  .s-btn-breach:hover { background: var(--red); color: #fff; }
+  .s-btn-drain  { background: rgba(245,158,11,0.2); color: var(--orange); border: 1px solid var(--orange); }
+  .s-btn-drain:hover  { background: var(--orange); color: #fff; }
+  .s-btn-restore{ background: rgba(16,185,129,0.2); color: var(--success); border: 1px solid var(--success); }
+  .s-btn-restore:hover{ background: var(--success); color: #fff; }
+
+  .server-data-badge {
+    font-size: 0.68rem; color: var(--muted); margin-top: 8px;
+    background: #0d1624; border-radius: 4px; padding: 4px 8px;
+  }
+  .server-data-badge span { color: var(--accent); font-weight: 700; }
+
+  /* ── Charts Tab ── */
+  .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .chart-card {
+    background: var(--card); border-radius: 12px; padding: 16px;
+    border: 1px solid var(--border);
+  }
+  .chart-card h3 { font-size: 0.78rem; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 12px; }
+  canvas { display: block; width: 100%; }
+
+  /* ── Log ── */
+  #log-container {
+    background: #050b14; border-radius: 10px; padding: 14px;
+    height: calc(100vh - 200px); overflow-y: auto; font-size: 0.75rem;
+    font-family: 'Courier New', monospace; border: 1px solid var(--border);
+  }
+  .log-entry { padding: 3px 0; border-bottom: 1px solid #0d1624; display: flex; gap: 10px; }
+  .log-time { color: var(--muted); min-width: 75px; }
+  .log-tag { padding: 1px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: 700; min-width: 80px; text-align: center; }
+  .tag-info    { background: rgba(0,212,255,0.15); color: var(--accent); }
+  .tag-warn    { background: rgba(255,170,0,0.15);  color: var(--orange); }
+  .tag-danger  { background: rgba(255,68,68,0.15);  color: var(--red); }
+  .tag-success { background: rgba(0,255,136,0.15);  color: var(--green); }
+  .tag-breach  { background: rgba(239,68,68,0.3);   color: #ff8888; font-style: italic; }
+  .tag-migrate { background: rgba(168,85,247,0.2);  color: var(--purple); }
+  .log-msg { color: var(--text); flex: 1; }
+
+  /* ── Comparison Tab ── */
+  .comparison-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .algo-card {
+    background: var(--card); border-radius: 12px; padding: 18px;
+    border: 1px solid var(--border); text-align: center;
+  }
+  .algo-card h3 { font-size: 0.85rem; margin-bottom: 14px; color: var(--accent); }
+  .algo-metric { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.78rem; }
+  .algo-metric-val { font-weight: 700; color: var(--green); }
+
+  /* ── Migration Panel ── */
+  .migration-panel {
+    background: rgba(168,85,247,0.08); border: 1px solid var(--purple);
+    border-radius: 10px; padding: 14px; margin-top: 10px;
+  }
+  .migration-item {
+    display: flex; align-items: center; gap: 10px; padding: 8px;
+    background: #0d1624; border-radius: 6px; margin-bottom: 6px; font-size: 0.78rem;
+  }
+  .mig-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--purple); animation: pulse-purple 1s infinite; }
+
+  /* ── Notification ── */
+  #notif {
+    position: fixed; top: 80px; right: 20px; z-index: 999;
+    display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+  }
+  .notif-item {
+    padding: 12px 18px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+    animation: slideIn 0.3s ease, fadeOut 0.5s ease 3s forwards;
+    pointer-events: none; max-width: 320px; box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  .notif-success { background: #065f46; border: 1px solid var(--success); color: #6ee7b7; }
+  .notif-danger  { background: #7f1d1d; border: 1px solid var(--red);     color: #fca5a5; }
+  .notif-warn    { background: #78350f; border: 1px solid var(--orange);   color: #fcd34d; }
+  .notif-purple  { background: #4c1d95; border: 1px solid var(--purple);   color: #c4b5fd; }
+  @keyframes slideIn { from{transform:translateX(100%);opacity:0} to{transform:translateX(0);opacity:1} }
+  @keyframes fadeOut { to{opacity:0;transform:translateX(100%)} }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0d1624; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div id="notif"></div>
+
+<header>
+  <h1>🌐 Enterprise <span>Load Balancer</span> Simulator</h1>
+  <div class="header-stats">
+    <div class="hstat"><div class="hstat-val" id="h-total-req">2579</div><div class="hstat-lbl">Total Requests</div></div>
+    <div class="hstat"><div class="hstat-val" id="h-rps" style="color:var(--green)">39</div><div class="hstat-lbl">Req/sec</div></div>
+    <div class="hstat"><div class="hstat-val" id="h-active-srv" style="color:var(--orange)">7</div><div class="hstat-lbl">Active Servers</div></div>
+    <div class="hstat"><div class="hstat-val" id="h-migrations" style="color:var(--purple)">2</div><div class="hstat-lbl">Migrations</div></div>
+    <div class="hstat"><div class="hstat-val" id="h-algo" style="color:var(--yellow);font-size:0.9rem">ROUND ROBIN</div><div class="hstat-lbl">Algorithm</div></div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="ctrl-group">
+      <h3>⚙ Algorithm</h3>
+      <label>Load Balancing Strategy</label>
+      <select id="algo-select">
+        <option value="roundrobin">Round Robin</option>
+        <option value="leastconn">Least Connections</option>
+        <option value="weighted">Weighted Round Robin</option>
+        <option value="iphash">IP Hash</option>
+        <option value="random">Random</option>
+        <option value="leastresponse">Least Response Time</option>
+      </select>
+    </div>
+
+    <div class="ctrl-group">
+      <h3>📡 Traffic</h3>
+      <label>Request Rate</label>
+      <input type="range" id="rps-slider" min="1" max="50" value="5">
+      <div class="range-val" id="rps-val">11 req/s</div>
+      <label>Request Burst Size</label>
+      <input type="range" id="burst-slider" min="1" max="20" value="3">
+      <div class="range-val" id="burst-val">5</div>
+      <button class="btn btn-success" id="btn-start">▶ Start Traffic</button>
+      <button class="btn btn-danger" id="btn-stop" disabled="">⏹ Stop Traffic</button>
+    </div>
+
+    <div class="ctrl-group">
+      <h3>🖥 Servers</h3>
+      <label>Server Count: <span id="srv-count-val">4</span></label>
+      <input type="range" id="srv-count" min="2" max="8" value="4">
+      <label>Overload Threshold (%)</label>
+      <input type="range" id="threshold-slider" min="50" max="95" value="80">
+      <div class="range-val" id="threshold-val">80%</div>
+      <button class="btn btn-primary" id="btn-add-srv">➕ Add Server</button>
+      <button class="btn btn-warn" id="btn-drain-all">🔀 Drain All</button>
+    </div>
+
+    <div class="ctrl-group">
+      <h3>⚡ Simulation Events</h3>
+      <button class="btn btn-danger" id="btn-breach-rand">🔓 Breach Random Server</button>
+      <button class="btn btn-warn" id="btn-overload-rand">📈 Spike Traffic</button>
+      <button class="btn btn-purple" id="btn-recover-all">🔄 Recover All Servers</button>
+      <button class="btn btn-primary" id="btn-compare">📊 Run Comparison</button>
+    </div>
+
+    <div class="ctrl-group">
+      <h3>🔖 Legend</h3>
+      <div style="font-size:0.72rem;line-height:2.2">
+        <div>🟢 <span style="color:var(--green)">Online</span> – Healthy server</div>
+        <div>🟠 <span style="color:var(--orange)">Overloaded</span> – Above threshold</div>
+        <div>🔴 <span style="color:var(--red)">Breached</span> – Security incident</div>
+        <div>🟣 <span style="color:var(--purple)">Recovering</span> – Data migrating</div>
+        <div>⚫ <span style="color:var(--muted)">Offline</span> – Down / drained</div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="tabs">
+      <button class="tab active" data-tab="servers">🖥 Servers</button>
+      <button class="tab" data-tab="topology">🗺 Topology</button>
+      <button class="tab" data-tab="charts">📈 Charts</button>
+      <button class="tab" data-tab="comparison">⚔ Comparison</button>
+      <button class="tab" data-tab="log">📋 Event Log</button>
+    </div>
+
+    <div class="tab-content active" id="tab-servers">
+      <div class="server-grid" id="server-grid"><div class="server-card online">
+      <div class="server-header">
+        <div>
+          <div class="server-name">SRV-00</div>
+          <div style="font-size:0.65rem;color:var(--muted)">192.168.1.10:8000 | W:2</div>
+        </div>
+        <span class="server-badge badge-online">ONLINE</span>
+      </div>
+      <div class="server-stats">
+        <div class="s-stat"><div class="s-stat-val" style="color:#00ff88">15%</div><div class="s-stat-lbl">CPU Load</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--accent)">5</div><div class="s-stat-lbl">Active Conn</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--green)">40ms</div><div class="s-stat-lbl">Resp Time</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--purple)">454</div><div class="s-stat-lbl">Total Reqs</div></div>
+      </div>
+      <div class="load-bar-wrap">
+        <div class="load-bar-label"><span>Load</span><span style="color:#00ff88">15.1%</span></div>
+        <div class="load-bar-track"><div class="load-bar-fill" style="width:15.137362688645823%;background:#00ff88"></div></div>
+      </div>
+      <div class="load-bar-wrap">
+        <div class="load-bar-label"><span>Memory</span><span>82.8%</span></div>
+        <div class="load-bar-track"><div class="load-bar-fill" style="width:82.76464197442996%;background:#a855f7"></div></div>
+      </div>
+      <div class="server-data-badge">
+        💾 <span>715 MB</span> | 🗂 Sessions: <span>0</span>
+        
+         | 🔴 Breaches: <span style="color:var(--red)">1</span>
+      </div>
+      <div class="server-actions" style="margin-top:10px">
+        <button class="s-btn s-btn-breach" onclick="breachServerById(&#39;SRV-00&#39;)">🔓 Breach</button>
+        <button class="s-btn s-btn-drain" onclick="drainServer(&#39;SRV-00&#39;)">🔻 Drain</button>
+        <button class="s-btn s-btn-restore" onclick="recoverServerById(&#39;SRV-00&#39;)" disabled="">♻ Restore</button>
+      </div></div><div class="server-card online">
+      <div class="server-header">
+        <div>
+          <div class="server-name">SRV-01</div>
+          <div style="font-size:0.65rem;color:var(--muted)">192.168.1.11:8001 | W:3</div>
+        </div>
+        <span class="server-badge badge-online">ONLINE</span>
+      </div>
+      <div class="server-stats">
+        <div class="s-stat"><div class="s-stat-val" style="color:#00ff88">11%</div><div class="s-stat-lbl">CPU Load</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--accent)">4</div><div class="s-stat-lbl">Active Conn</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--green)">25ms</div><div class="s-stat-lbl">Resp Time</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--purple)">454</div><div class="s-stat-lbl">Total Reqs</div></div>
+      </div>
+      <div class="load-bar-wrap">
+        <div class="load-bar-label"><span>Load</span><span style="color:#00ff88">10.5%</span></div>
+        <div class="load-bar-track"><div class="load-bar-fill" style="width:10.539468441352662%;background:#00ff88"></div></div>
+      </div>
+      <div class="load-bar-wrap">
+        <div class="load-bar-label"><span>Memory</span><span>83.0%</span></div>
+        <div class="load-bar-track"><div class="load-bar-fill" style="width:83.03882284353625%;background:#a855f7"></div></div>
+      </div>
+      <div class="server-data-badge">
+        💾 <span>1845 MB</span> | 🗂 Sessions: <span>15</span>
+        
+        
+      </div>
+      <div class="server-actions" style="margin-top:10px">
+        <button class="s-btn s-btn-breach" onclick="breachServerById(&#39;SRV-01&#39;)">🔓 Breach</button>
+        <button class="s-btn s-btn-drain" onclick="drainServer(&#39;SRV-01&#39;)">🔻 Drain</button>
+        <button class="s-btn s-btn-restore" onclick="recoverServerById(&#39;SRV-01&#39;)" disabled="">♻ Restore</button>
+      </div></div><div class="server-card online">
+      <div class="server-header">
+        <div>
+          <div class="server-name">SRV-02</div>
+          <div style="font-size:0.65rem;color:var(--muted)">192.168.1.12:8002 | W:3</div>
+        </div>
+        <span class="server-badge badge-online">ONLINE</span>
+      </div>
+      <div class="server-stats">
+        <div class="s-stat"><div class="s-stat-val" style="color:#00ff88">11%</div><div class="s-stat-lbl">CPU Load</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--accent)">4</div><div class="s-stat-lbl">Active Conn</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--green)">27ms</div><div class="s-stat-lbl">Resp Time</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--purple)">262</div><div class="s-stat-lbl">Total Reqs</div></div>
+      </div>
+      <div class="load-bar-wrap">
+        <div class="load-bar-label"><span>Load</span><span style="color:#00ff88">10.7%</span></div>
+        <div class="load-bar-track"><div class="load-bar-fill" style="width:10.69555335476646%;background:#00ff88"></div></div>
+      </div>
+      <div class="load-bar-wrap">
+        <div class="load-bar-label"><span>Memory</span><span>37.1%</span></div>
+        <div class="load-bar-track"><div class="load-bar-fill" style="width:37.14999999999998%;background:#a855f7"></div></div>
+      </div>
+      <div class="server-data-badge">
+        💾 <span>499 MB</span> | 🗂 Sessions: <span>0</span>
+        
+         | 🔴 Breaches: <span style="color:var(--red)">1</span>
+      </div>
+      <div class="server-actions" style="margin-top:10px">
+        <button class="s-btn s-btn-breach" onclick="breachServerById(&#39;SRV-02&#39;)">🔓 Breach</button>
+        <button class="s-btn s-btn-drain" onclick="drainServer(&#39;SRV-02&#39;)">🔻 Drain</button>
+        <button class="s-btn s-btn-restore" onclick="recoverServerById(&#39;SRV-02&#39;)" disabled="">♻ Restore</button>
+      </div></div><div class="server-card online">
+      <div class="server-header">
+        <div>
+          <div class="server-name">SRV-03</div>
+          <div style="font-size:0.65rem;color:var(--muted)">192.168.1.13:8003 | W:1</div>
+        </div>
+        <span class="server-badge badge-online">ONLINE</span>
+      </div>
+      <div class="server-stats">
+        <div class="s-stat"><div class="s-stat-val" style="color:#00ff88">10%</div><div class="s-stat-lbl">CPU Load</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--accent)">4</div><div class="s-stat-lbl">Active Conn</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--green)">40ms</div><div class="s-stat-lbl">Resp Time</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--purple)">450</div><div class="s-stat-lbl">Total Reqs</div></div>
+      </div>
+      <div class="load-bar-wrap">
+        <div class="load-bar-label"><span>Load</span><span style="color:#00ff88">9.8%</span></div>
+        <div class="load-bar-track"><div class="load-bar-fill" style="width:9.79727982689619%;background:#00ff88"></div></div>
+      </div>
+      <div class="load-bar-wrap">
+        <div class="load-bar-label"><span>Memory</span><span>77.5%</span></div>
+        <div class="load-bar-track"><div class="load-bar-fill" style="width:77.48895620373459%;background:#a855f7"></div></div>
+      </div>
+      <div class="server-data-badge">
+        💾 <span>160 MB</span> | 🗂 Sessions: <span>5</span>
+        
+        
+      </div>
+      <div class="server-actions" style="margin-top:10px">
+        <button class="s-btn s-btn-breach" onclick="breachServerById(&#39;SRV-03&#39;)">🔓 Breach</button>
+        <button class="s-btn s-btn-drain" onclick="drainServer(&#39;SRV-03&#39;)">🔻 Drain</button>
+        <button class="s-btn s-btn-restore" onclick="recoverServerById(&#39;SRV-03&#39;)" disabled="">♻ Restore</button>
+      </div></div><div class="server-card online">
+      <div class="server-header">
+        <div>
+          <div class="server-name">SRV-04*</div>
+          <div style="font-size:0.65rem;color:var(--muted)">192.168.1.14:8004 | W:3</div>
+        </div>
+        <span class="server-badge badge-online">ONLINE</span>
+      </div>
+      <div class="server-stats">
+        <div class="s-stat"><div class="s-stat-val" style="color:#00ff88">12%</div><div class="s-stat-lbl">CPU Load</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--accent)">4</div><div class="s-stat-lbl">Active Conn</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--green)">28ms</div><div class="s-stat-lbl">Resp Time</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--purple)">495</div><div class="s-stat-lbl">Total Reqs</div></div>
+      </div>
+      <div class="load-bar-wrap">
+        <div class="load-bar-label"><span>Load</span><span style="color:#00ff88">11.9%</span></div>
+        <div class="load-bar-track"><div class="load-bar-fill" style="width:11.900179690220783%;background:#00ff88"></div></div>
+      </div>
+      <div class="load-bar-wrap">
+        <div class="load-bar-label"><span>Memory</span><span>89.7%</span></div>
+        <div class="load-bar-track"><div class="load-bar-fill" style="width:89.70736226173878%;background:#a855f7"></div></div>
+      </div>
+      <div class="server-data-badge">
+        💾 <span>570 MB</span> | 🗂 Sessions: <span>5</span>
+        
+        
+      </div>
+      <div class="server-actions" style="margin-top:10px">
+        <button class="s-btn s-btn-breach" onclick="breachServerById(&#39;SRV-04*&#39;)">🔓 Breach</button>
+        <button class="s-btn s-btn-drain" onclick="drainServer(&#39;SRV-04*&#39;)">🔻 Drain</button>
+        <button class="s-btn s-btn-restore" onclick="recoverServerById(&#39;SRV-04*&#39;)" disabled="">♻ Restore</button>
+      </div></div><div class="server-card online">
+      <div class="server-header">
+        <div>
+          <div class="server-name">SRV-05</div>
+          <div style="font-size:0.65rem;color:var(--muted)">192.168.1.15:8005 | W:3</div>
+        </div>
+        <span class="server-badge badge-online">ONLINE</span>
+      </div>
+      <div class="server-stats">
+        <div class="s-stat"><div class="s-stat-val" style="color:#00ff88">12%</div><div class="s-stat-lbl">CPU Load</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--accent)">5</div><div class="s-stat-lbl">Active Conn</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--green)">25ms</div><div class="s-stat-lbl">Resp Time</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--purple)">456</div><div class="s-stat-lbl">Total Reqs</div></div>
+      </div>
+      <div class="load-bar-wrap">
+        <div class="load-bar-label"><span>Load</span><span style="color:#00ff88">11.9%</span></div>
+        <div class="load-bar-track"><div class="load-bar-fill" style="width:11.899046682014214%;background:#00ff88"></div></div>
+      </div>
+      <div class="load-bar-wrap">
+        <div class="load-bar-label"><span>Memory</span><span>83.4%</span></div>
+        <div class="load-bar-track"><div class="load-bar-fill" style="width:83.4271409656791%;background:#a855f7"></div></div>
+      </div>
+      <div class="server-data-badge">
+        💾 <span>347 MB</span> | 🗂 Sessions: <span>5</span>
+        
+        
+      </div>
+      <div class="server-actions" style="margin-top:10px">
+        <button class="s-btn s-btn-breach" onclick="breachServerById(&#39;SRV-05&#39;)">🔓 Breach</button>
+        <button class="s-btn s-btn-drain" onclick="drainServer(&#39;SRV-05&#39;)">🔻 Drain</button>
+        <button class="s-btn s-btn-restore" onclick="recoverServerById(&#39;SRV-05&#39;)" disabled="">♻ Restore</button>
+      </div></div><div class="server-card online">
+      <div class="server-header">
+        <div>
+          <div class="server-name">SRV-06*</div>
+          <div style="font-size:0.65rem;color:var(--muted)">192.168.1.16:8006 | W:1</div>
+        </div>
+        <span class="server-badge badge-online">ONLINE</span>
+      </div>
+      <div class="server-stats">
+        <div class="s-stat"><div class="s-stat-val" style="color:#00ff88">14%</div><div class="s-stat-lbl">CPU Load</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--accent)">5</div><div class="s-stat-lbl">Active Conn</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--green)">29ms</div><div class="s-stat-lbl">Resp Time</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--purple)">8</div><div class="s-stat-lbl">Total Reqs</div></div>
+      </div>
+      <div class="load-bar-wrap">
+        <div class="load-bar-label"><span>Load</span><span style="color:#00ff88">13.8%</span></div>
+        <div class="load-bar-track"><div class="load-bar-fill" style="width:13.78275052945051%;background:#00ff88"></div></div>
+      </div>
+      <div class="load-bar-wrap">
+        <div class="load-bar-label"><span>Memory</span><span>22.7%</span></div>
+        <div class="load-bar-track"><div class="load-bar-fill" style="width:22.699788435327243%;background:#a855f7"></div></div>
+      </div>
+      <div class="server-data-badge">
+        💾 <span>397 MB</span> | 🗂 Sessions: <span>5</span>
+        
+        
+      </div>
+      <div class="server-actions" style="margin-top:10px">
+        <button class="s-btn s-btn-breach" onclick="breachServerById(&#39;SRV-06*&#39;)">🔓 Breach</button>
+        <button class="s-btn s-btn-drain" onclick="drainServer(&#39;SRV-06*&#39;)">🔻 Drain</button>
+        <button class="s-btn s-btn-restore" onclick="recoverServerById(&#39;SRV-06*&#39;)" disabled="">♻ Restore</button>
+      </div></div></div>
+      <div class="migration-panel" id="migration-panel" style="display: none;">
+        <h3 style="font-size:0.75rem;color:var(--purple);margin-bottom:10px;letter-spacing:1px;">📦 ACTIVE DATA MIGRATIONS</h3>
+        <div id="migration-list">
+    <div class="migration-item">
+      <div class="mig-dot"></div>
+      <span style="color:var(--red);font-weight:700">SRV-00</span>
+      <span style="color:var(--purple);font-size:1rem">━━▶</span>
+      <span style="color:var(--green);font-weight:700">SRV-01</span>
+      <span style="color:var(--muted);margin-left:auto">715 MB</span>
+      <div style="width:80px;background:#0d1624;border-radius:4px;height:6px;margin-left:8px">
+        <div style="width:96.96333169403972%;height:100%;background:var(--purple);border-radius:4px;transition:width 0.25s"></div>
+      </div>
+      <span style="color:var(--purple);font-size:0.7rem;min-width:32px">97%</span>
+    </div></div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-topology">
+      <canvas id="topology-canvas" height="500" width="956"></canvas>
+    </div>
+
+    <div class="tab-content" id="tab-charts">
+      <div class="charts-grid">
+        <div class="chart-card" style="grid-column:1/-1">
+          <h3>📊 Request Distribution Over Time</h3>
+          <canvas id="chart-dist" height="130" width="923"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>⚡ Server Load (%)</h3>
+          <canvas id="chart-load" height="190" width="437"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>📶 Response Time (ms)</h3>
+          <canvas id="chart-resp" height="190" width="437"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>🎯 Request Share per Server</h3>
+          <canvas id="chart-pie" height="190" width="437"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>🔒 Security Breach Events</h3>
+          <canvas id="chart-sec" height="190" width="437"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-comparison">
+      <div style="margin-bottom:16px;font-size:0.82rem;color:var(--muted);">
+        Click <strong style="color:var(--accent)">📊 Run Comparison</strong> in the sidebar to benchmark all 6 algorithms on identical simulated traffic.
+      </div>
+      <div class="comparison-grid" id="comparison-grid">
+    <div class="algo-card" style="border-color:var(--green)">
+      <h3 style="margin-bottom:4px">Round Robin</h3>
+      <div style="font-size:0.65rem;margin-bottom:12px">
+        <span style="color:var(--green)">🏆 Best Fairness</span>
+        <span style="color:var(--accent)">⚡ Best Response</span>
+      </div>
+      <div class="algo-metric"><span>Avg Response</span><span class="algo-metric-val" style="color:var(--green)">46 ms</span></div>
+      <div class="algo-metric"><span>Fairness Score</span><span class="algo-metric-val">99.7%</span></div>
+      <div class="algo-metric"><span>Std Deviation</span><span class="algo-metric-val" style="color:var(--muted)">0.5</span></div>
+      <div class="algo-metric"><span>Max Server</span><span class="algo-metric-val" style="color:var(--orange)">167</span></div>
+      <div class="algo-metric"><span>Min Server</span><span class="algo-metric-val">166</span></div>
+      <div style="margin-top:10px">
+        <div style="font-size:0.62rem;color:var(--muted);margin-bottom:4px">FAIRNESS</div>
+        <div style="background:#0d1624;border-radius:4px;height:7px">
+          <div style="width:99.71715728752538%;height:100%;border-radius:4px;background:var(--green)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="algo-card" style="border-color:var(--border)">
+      <h3 style="margin-bottom:4px">Least Connections</h3>
+      <div style="font-size:0.65rem;margin-bottom:12px">
+        
+        
+      </div>
+      <div class="algo-metric"><span>Avg Response</span><span class="algo-metric-val" style="color:var(--green)">46 ms</span></div>
+      <div class="algo-metric"><span>Fairness Score</span><span class="algo-metric-val">99.7%</span></div>
+      <div class="algo-metric"><span>Std Deviation</span><span class="algo-metric-val" style="color:var(--muted)">0.5</span></div>
+      <div class="algo-metric"><span>Max Server</span><span class="algo-metric-val" style="color:var(--orange)">167</span></div>
+      <div class="algo-metric"><span>Min Server</span><span class="algo-metric-val">166</span></div>
+      <div style="margin-top:10px">
+        <div style="font-size:0.62rem;color:var(--muted);margin-bottom:4px">FAIRNESS</div>
+        <div style="background:#0d1624;border-radius:4px;height:7px">
+          <div style="width:99.71715728752538%;height:100%;border-radius:4px;background:var(--green)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="algo-card" style="border-color:var(--border)">
+      <h3 style="margin-bottom:4px">Weighted RR</h3>
+      <div style="font-size:0.65rem;margin-bottom:12px">
+        
+        
+      </div>
+      <div class="algo-metric"><span>Avg Response</span><span class="algo-metric-val" style="color:var(--green)">46 ms</span></div>
+      <div class="algo-metric"><span>Fairness Score</span><span class="algo-metric-val">66.2%</span></div>
+      <div class="algo-metric"><span>Std Deviation</span><span class="algo-metric-val" style="color:var(--muted)">56.3</span></div>
+      <div class="algo-metric"><span>Max Server</span><span class="algo-metric-val" style="color:var(--orange)">227</span></div>
+      <div class="algo-metric"><span>Min Server</span><span class="algo-metric-val">60</span></div>
+      <div style="margin-top:10px">
+        <div style="font-size:0.62rem;color:var(--muted);margin-bottom:4px">FAIRNESS</div>
+        <div style="background:#0d1624;border-radius:4px;height:7px">
+          <div style="width:66.24737047280613%;height:100%;border-radius:4px;background:var(--orange)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="algo-card" style="border-color:var(--border)">
+      <h3 style="margin-bottom:4px">IP Hash</h3>
+      <div style="font-size:0.65rem;margin-bottom:12px">
+        
+        
+      </div>
+      <div class="algo-metric"><span>Avg Response</span><span class="algo-metric-val" style="color:var(--green)">46 ms</span></div>
+      <div class="algo-metric"><span>Fairness Score</span><span class="algo-metric-val">99.7%</span></div>
+      <div class="algo-metric"><span>Std Deviation</span><span class="algo-metric-val" style="color:var(--muted)">0.5</span></div>
+      <div class="algo-metric"><span>Max Server</span><span class="algo-metric-val" style="color:var(--orange)">167</span></div>
+      <div class="algo-metric"><span>Min Server</span><span class="algo-metric-val">166</span></div>
+      <div style="margin-top:10px">
+        <div style="font-size:0.62rem;color:var(--muted);margin-bottom:4px">FAIRNESS</div>
+        <div style="background:#0d1624;border-radius:4px;height:7px">
+          <div style="width:99.71715728752538%;height:100%;border-radius:4px;background:var(--green)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="algo-card" style="border-color:var(--border)">
+      <h3 style="margin-bottom:4px">Random</h3>
+      <div style="font-size:0.65rem;margin-bottom:12px">
+        
+        
+      </div>
+      <div class="algo-metric"><span>Avg Response</span><span class="algo-metric-val" style="color:var(--green)">46 ms</span></div>
+      <div class="algo-metric"><span>Fairness Score</span><span class="algo-metric-val">91.9%</span></div>
+      <div class="algo-metric"><span>Std Deviation</span><span class="algo-metric-val" style="color:var(--muted)">13.5</span></div>
+      <div class="algo-metric"><span>Max Server</span><span class="algo-metric-val" style="color:var(--orange)">190</span></div>
+      <div class="algo-metric"><span>Min Server</span><span class="algo-metric-val">148</span></div>
+      <div style="margin-top:10px">
+        <div style="font-size:0.62rem;color:var(--muted);margin-bottom:4px">FAIRNESS</div>
+        <div style="background:#0d1624;border-radius:4px;height:7px">
+          <div style="width:91.87842379830121%;height:100%;border-radius:4px;background:var(--green)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="algo-card" style="border-color:var(--border)">
+      <h3 style="margin-bottom:4px">Least Resp Time</h3>
+      <div style="font-size:0.65rem;margin-bottom:12px">
+        
+        
+      </div>
+      <div class="algo-metric"><span>Avg Response</span><span class="algo-metric-val" style="color:var(--green)">46 ms</span></div>
+      <div class="algo-metric"><span>Fairness Score</span><span class="algo-metric-val">0.0%</span></div>
+      <div class="algo-metric"><span>Std Deviation</span><span class="algo-metric-val" style="color:var(--muted)">372.7</span></div>
+      <div class="algo-metric"><span>Max Server</span><span class="algo-metric-val" style="color:var(--orange)">1000</span></div>
+      <div class="algo-metric"><span>Min Server</span><span class="algo-metric-val">0</span></div>
+      <div style="margin-top:10px">
+        <div style="font-size:0.62rem;color:var(--muted);margin-bottom:4px">FAIRNESS</div>
+        <div style="background:#0d1624;border-radius:4px;height:7px">
+          <div style="width:0%;height:100%;border-radius:4px;background:var(--red)"></div>
+        </div>
+      </div>
+    </div></div>
+      <div class="chart-card" id="comparison-chart-wrap" style="margin-top: 16px; display: block;">
+        <h3>📊 Algorithm Performance Comparison</h3>
+        <canvas id="chart-comparison" height="220" width="600"></canvas>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-log">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-size:0.8rem;color:var(--muted)"><span id="log-count">71</span> events recorded</span>
+        <button class="btn btn-danger" style="width:auto;padding:5px 14px;margin:0" onclick="clearLog()">🗑 Clear Log</button>
+      </div>
+      <div id="log-container">
+    <div class="log-entry">
+      <span class="log-time">15:29:49</span>
+      <span class="log-tag tag-warn">TRAFFIC</span>
+      <span class="log-msg">Traffic simulation stopped</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">15:29:47</span>
+      <span class="log-tag tag-success">TRAFFIC</span>
+      <span class="log-msg">Traffic started — 11 req/s | algo: roundrobin</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:03:22</span>
+      <span class="log-tag tag-success">RECOVER</span>
+      <span class="log-msg">SRV-00 restored to online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:03:17</span>
+      <span class="log-tag tag-warn">DRAIN</span>
+      <span class="log-msg">SRV-00 taken offline (graceful drain complete)</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:03:17</span>
+      <span class="log-tag tag-success">DRAIN</span>
+      <span class="log-msg">SRV-00 gracefully drained → data moved to SRV-01</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:03:11</span>
+      <span class="log-tag tag-success">SPAWN</span>
+      <span class="log-msg">✅ Replacement SRV-06* provisioned — absorbing traffic from breached SRV-00</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:03:11</span>
+      <span class="log-tag tag-success">MIGRATE</span>
+      <span class="log-msg">✅ Migration done: SRV-00→SRV-01 | 15 sessions preserved</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:03:10</span>
+      <span class="log-tag tag-info">ISOLATE</span>
+      <span class="log-msg">SRV-00 is ISOLATED — old data safe on SRV-01, new traffic sandboxed</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:03:08</span>
+      <span class="log-tag tag-migrate">MIGRATE</span>
+      <span class="log-msg">📦 Migrating 715 MB + 10 sessions: SRV-00 → SRV-01</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:03:08</span>
+      <span class="log-tag tag-danger">BREACH</span>
+      <span class="log-msg">🔴 SECURITY BREACH on SRV-00 (192.168.1.10) — initiating emergency data evacuation!</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:02:59</span>
+      <span class="log-tag tag-info">RECOVER</span>
+      <span class="log-msg">Recovery sequence started for all non-online servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:02:59</span>
+      <span class="log-tag tag-success">RECOVER</span>
+      <span class="log-msg">SRV-05 restored to online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:02:59</span>
+      <span class="log-tag tag-success">RECOVER</span>
+      <span class="log-msg">SRV-04* restored to online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:02:59</span>
+      <span class="log-tag tag-success">RECOVER</span>
+      <span class="log-msg">SRV-03 restored to online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:02:59</span>
+      <span class="log-tag tag-success">RECOVER</span>
+      <span class="log-msg">SRV-02 restored to online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:02:59</span>
+      <span class="log-tag tag-success">RECOVER</span>
+      <span class="log-msg">SRV-01 restored to online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:02:59</span>
+      <span class="log-tag tag-success">RECOVER</span>
+      <span class="log-msg">SRV-00 restored to online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:02:53</span>
+      <span class="log-tag tag-warn">TRAFFIC</span>
+      <span class="log-msg">Traffic simulation stopped</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:02:49</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-01 OVERLOADED (81%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">14:02:49</span>
+      <span class="log-tag tag-success">COOLDOWN</span>
+      <span class="log-msg">SRV-01 cooled down (70%) — back online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:59:52</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-00 OVERLOADED (81%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:59:52</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-05 OVERLOADED (80%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:59:48</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-02 OVERLOADED (80%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:59:48</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-04* OVERLOADED (81%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:59:41</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-03 OVERLOADED (81%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:59:36</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-01 OVERLOADED (82%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:30</span>
+      <span class="log-tag tag-success">COMPARE</span>
+      <span class="log-msg">Benchmark complete — results displayed</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:30</span>
+      <span class="log-tag tag-info">COMPARE</span>
+      <span class="log-msg">Benchmarking 6 algorithms with 1000 simulated requests each...</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:22</span>
+      <span class="log-tag tag-info">RECOVER</span>
+      <span class="log-msg">Recovery sequence started for all non-online servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:22</span>
+      <span class="log-tag tag-success">RECOVER</span>
+      <span class="log-msg">SRV-05 restored to online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:22</span>
+      <span class="log-tag tag-success">RECOVER</span>
+      <span class="log-msg">SRV-04* restored to online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:22</span>
+      <span class="log-tag tag-success">RECOVER</span>
+      <span class="log-msg">SRV-03 restored to online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:22</span>
+      <span class="log-tag tag-success">RECOVER</span>
+      <span class="log-msg">SRV-02 restored to online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:22</span>
+      <span class="log-tag tag-success">RECOVER</span>
+      <span class="log-msg">SRV-01 restored to online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:22</span>
+      <span class="log-tag tag-success">RECOVER</span>
+      <span class="log-msg">SRV-00 restored to online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:21</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-04* OVERLOADED (80%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:21</span>
+      <span class="log-tag tag-success">COOLDOWN</span>
+      <span class="log-msg">SRV-04* cooled down (69%) — back online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:21</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-05 OVERLOADED (81%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:20</span>
+      <span class="log-tag tag-success">COOLDOWN</span>
+      <span class="log-msg">SRV-05 cooled down (69%) — back online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:20</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-01 OVERLOADED (81%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:20</span>
+      <span class="log-tag tag-success">COOLDOWN</span>
+      <span class="log-msg">SRV-01 cooled down (68%) — back online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:20</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-03 OVERLOADED (80%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:20</span>
+      <span class="log-tag tag-success">COOLDOWN</span>
+      <span class="log-msg">SRV-03 cooled down (70%) — back online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:20</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-05 OVERLOADED (80%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:20</span>
+      <span class="log-tag tag-success">COOLDOWN</span>
+      <span class="log-msg">SRV-05 cooled down (62%) — back online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:19</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-04* OVERLOADED (81%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:19</span>
+      <span class="log-tag tag-success">COOLDOWN</span>
+      <span class="log-msg">SRV-04* cooled down (70%) — back online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:18</span>
+      <span class="log-tag tag-warn">SPIKE</span>
+      <span class="log-msg">Traffic spike: 105 requests burst-fired</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:11</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-04* OVERLOADED (81%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:11</span>
+      <span class="log-tag tag-success">COOLDOWN</span>
+      <span class="log-msg">SRV-04* cooled down (68%) — back online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:11</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-05 OVERLOADED (83%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:10</span>
+      <span class="log-tag tag-success">COOLDOWN</span>
+      <span class="log-msg">SRV-05 cooled down (69%) — back online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:10</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-03 OVERLOADED (81%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:10</span>
+      <span class="log-tag tag-success">COOLDOWN</span>
+      <span class="log-msg">SRV-03 cooled down (61%) — back online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:10</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-01 OVERLOADED (81%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:10</span>
+      <span class="log-tag tag-success">COOLDOWN</span>
+      <span class="log-msg">SRV-01 cooled down (64%) — back online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:10</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-05 OVERLOADED (82%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:10</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-04* OVERLOADED (82%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:09</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-00 OVERLOADED (81%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:09</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-01 OVERLOADED (81%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:08</span>
+      <span class="log-tag tag-warn">OVERLOAD</span>
+      <span class="log-msg">SRV-03 OVERLOADED (83%) → new requests rerouted to healthy servers</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:07</span>
+      <span class="log-tag tag-success">SERVER</span>
+      <span class="log-msg">SRV-05 provisioned and online</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:58:01</span>
+      <span class="log-tag tag-success">TRAFFIC</span>
+      <span class="log-msg">Traffic started — 11 req/s | algo: roundrobin</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:57:42</span>
+      <span class="log-tag tag-success">SPAWN</span>
+      <span class="log-msg">✅ Replacement SRV-04* provisioned — absorbing traffic from breached SRV-02</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:57:42</span>
+      <span class="log-tag tag-success">MIGRATE</span>
+      <span class="log-msg">✅ Migration done: SRV-02→SRV-00 | 10 sessions preserved</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:57:41</span>
+      <span class="log-tag tag-info">ISOLATE</span>
+      <span class="log-msg">SRV-02 is ISOLATED — old data safe on SRV-00, new traffic sandboxed</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:57:39</span>
+      <span class="log-tag tag-migrate">MIGRATE</span>
+      <span class="log-msg">📦 Migrating 499 MB + 5 sessions: SRV-02 → SRV-00</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:57:39</span>
+      <span class="log-tag tag-danger">BREACH</span>
+      <span class="log-msg">🔴 SECURITY BREACH on SRV-02 (192.168.1.12) — initiating emergency data evacuation!</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:57:22</span>
+      <span class="log-tag tag-info">INFO</span>
+      <span class="log-msg">Use "Breach Random Server" to test security incident response</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:57:22</span>
+      <span class="log-tag tag-info">INFO</span>
+      <span class="log-msg">4 servers online | Press "Start Traffic" to begin simulation</span>
+    </div>
+    <div class="log-entry">
+      <span class="log-time">13:57:22</span>
+      <span class="log-tag tag-success">INIT</span>
+      <span class="log-msg">🚀 Enterprise Load Balancer Simulator initialized</span>
+    </div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════
+const state = {
+  servers: [], totalRequests: 0,
+  rps: 5, burst: 3, threshold: 80,
+  algorithm: 'roundrobin', running: false,
+  rrIndex: 0, migrations: 0, activeMigrations: [],
+  securityEvents: 0, logEntries: [],
+  intervalId: null, tickCount: 0,
+};
+const COLORS = ['#00d4ff','#00ff88','#a855f7','#fbbf24','#f97316','#ec4899','#06b6d4','#84cc16'];
+
+// ═══════════════════════════════════════════════════
+//  SERVER MODEL
+// ═══════════════════════════════════════════════════
+function createServer(idx) {
+  return {
+    id: `SRV-${String(idx).padStart(2,'0')}`, idx,
+    status: 'online',
+    load: Math.random()*12, connections: 0, totalReqs: 0,
+    weight: Math.floor(Math.random()*3)+1,
+    responseTime: 20 + Math.random()*30,
+    ip: `192.168.1.${10+idx}`, port: 8000+idx,
+    data: generateData(idx), dataSize: Math.floor(Math.random()*500)+100,
+    migratedData: 0, color: COLORS[idx % COLORS.length],
+    cpu: Math.random()*12, memory: Math.random()*15+10,
+    uptime: 0, breachAttempts: 0,
+  };
+}
+function generateData(idx) {
+  return Array.from({length:5}, (_,i) => ({
+    sessionId: `sess-${idx}-${Math.random().toString(36).slice(2,8)}`,
+    userId: `user_${Math.floor(Math.random()*1000)}`,
+    payload: `data_${Math.random().toString(36).slice(2,14)}`,
+  }));
+}
+function initServers(n) {
+  state.servers = [];
+  for (let i=0;i<n;i++) state.servers.push(createServer(i));
+}
+
+// ═══════════════════════════════════════════════════
+//  ALGORITHMS
+// ═══════════════════════════════════════════════════
+function selectServer(clientIp='') {
+  const avail = state.servers.filter(s => s.status==='online');
+  if (!avail.length) {
+    const over = state.servers.filter(s => s.status==='overloaded');
+    if (!over.length) return null;
+    return over[Math.floor(Math.random()*over.length)];
+  }
+  switch(state.algorithm) {
+    case 'roundrobin': {
+      const s = avail[state.rrIndex % avail.length];
+      state.rrIndex = (state.rrIndex+1) % avail.length;
+      return s;
+    }
+    case 'leastconn':
+      return avail.reduce((a,b) => a.connections < b.connections ? a : b);
+    case 'weighted': {
+      const pool = [];
+      avail.forEach(s => { for(let i=0;i<s.weight;i++) pool.push(s); });
+      return pool[Math.floor(Math.random()*pool.length)];
+    }
+    case 'iphash': {
+      const h = clientIp.split('.').reduce((a,o) => a+parseInt(o||0), 0);
+      return avail[h % avail.length];
+    }
+    case 'random':
+      return avail[Math.floor(Math.random()*avail.length)];
+    case 'leastresponse':
+      return avail.reduce((a,b) => a.responseTime < b.responseTime ? a : b);
+    default: return avail[0];
+  }
+}
+
+// ═══════════════════════════════════════════════════
+//  REQUEST ROUTING
+// ═══════════════════════════════════════════════════
+function sendRequest() {
+  const ip = `10.0.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}`;
+  const srv = selectServer(ip);
+  if (!srv) { addLog('warn','ROUTER','All servers unavailable — request dropped!'); return; }
+  srv.connections++;
+  srv.totalReqs++;
+  srv.load = Math.min(100, srv.load + (1.5 + Math.random()*2));
+  srv.cpu  = Math.min(100, srv.cpu  + (0.8 + Math.random()*1.2));
+  srv.memory = Math.min(100, srv.memory + 0.2);
+  srv.responseTime = 15 + (srv.load*0.8) + Math.random()*20;
+  state.totalRequests++;
+  setTimeout(() => {
+    srv.connections = Math.max(0, srv.connections-1);
+    srv.load = Math.max(0, srv.load - (0.8+Math.random()));
+    srv.cpu  = Math.max(0, srv.cpu  - 0.4);
+  }, 400 + Math.random()*600);
+  checkOverload(srv);
+}
+
+function checkOverload(srv) {
+  if (srv.status==='breached'||srv.status==='offline') return;
+  if (srv.load >= state.threshold && srv.status==='online') {
+    srv.status = 'overloaded';
+    addLog('warn','OVERLOAD',`${srv.id} OVERLOADED (${srv.load.toFixed(0)}%) → new requests rerouted to healthy servers`);
+    notify(`⚠ ${srv.id} is OVERLOADED!`, 'warn');
+  }
+  if (srv.load < state.threshold-10 && srv.status==='overloaded') {
+    srv.status = 'online';
+    addLog('success','COOLDOWN',`${srv.id} cooled down (${srv.load.toFixed(0)}%) — back online`);
+  }
+}
+
+// ═══════════════════════════════════════════════════
+//  BREACH + DATA MIGRATION
+// ═══════════════════════════════════════════════════
+function breachServer(srv) {
+  if (srv.status==='breached'||srv.status==='offline') return;
+  srv.status = 'breached';
+  srv.breachAttempts++;
+  state.securityEvents++;
+  addLog('danger','BREACH',`🔴 SECURITY BREACH on ${srv.id} (${srv.ip}) — initiating emergency data evacuation!`);
+  notify(`🚨 ${srv.id} BREACHED! Evacuating data...`, 'danger');
+
+  // Find healthy target for old data
+  const target = state.servers.find(s => s.id!==srv.id && s.status==='online');
+  if (target) {
+    migrateData(srv, target);
+  } else {
+    addLog('warn','MIGRATE',`No healthy target found for ${srv.id} — data queued`);
+  }
+
+  // Breached server continues handling NEW requests in isolation (sandboxed)
+  setTimeout(() => {
+    addLog('info','ISOLATE',`${srv.id} is ISOLATED — old data safe on ${target?.id||'backup'}, new traffic sandboxed`);
+  }, 1200);
+
+  // Spin up replacement
+  setTimeout(() => {
+    const ni = state.servers.length;
+    const ns = createServer(ni);
+    ns.id = `SRV-${String(ni).padStart(2,'0')}*`;
+    state.servers.push(ns);
+    addLog('success','SPAWN',`✅ Replacement ${ns.id} provisioned — absorbing traffic from breached ${srv.id}`);
+    notify(`🟢 Replacement ${ns.id} online!`, 'success');
+    renderServers();
+  }, 3000);
+}
+
+function migrateData(src, dst) {
+  const migId = `mig-${Date.now()}`;
+  state.migrations++;
+  const dataSize = src.dataSize;
+  state.activeMigrations.push({id:migId, src:src.id, dst:dst.id, size:dataSize, progress:0});
+  addLog('migrate','MIGRATE',`📦 Migrating ${dataSize} MB + ${src.data.length} sessions: ${src.id} → ${dst.id}`);
+  dst.data = [...dst.data, ...src.data];
+  dst.dataSize += src.dataSize;
+  let prog = 0;
+  const iv = setInterval(() => {
+    prog = Math.min(100, prog + 5 + Math.random()*8);
+    src.migratedData = prog;
+    const m = state.activeMigrations.find(m=>m.id===migId);
+    if (m) m.progress = prog;
+    if (prog >= 100) {
+      clearInterval(iv);
+      state.activeMigrations = state.activeMigrations.filter(m=>m.id!==migId);
+      src.status = 'recovering';
+      src.data = [];
+      addLog('success','MIGRATE',`✅ Migration done: ${src.id}→${dst.id} | ${dst.data.length} sessions preserved`);
+      renderMigrations();
+    }
+    renderMigrations();
+  }, 250);
+}
+
+function recoverServer(srv) {
+  if (srv.status==='online') return;
+  if (srv.status==='breached') {
+    srv.status = 'recovering';
+    addLog('info','RECOVER',`${srv.id} — applying security patch & reinitializing...`);
+    setTimeout(() => {
+      srv.status='online'; srv.load=5; srv.cpu=5; srv.memory=10;
+      srv.breachAttempts=0; srv.data=generateData(srv.idx); srv.dataSize=Math.floor(Math.random()*200)+50;
+      addLog('success','RECOVER',`✅ ${srv.id} fully patched and back online`);
+      notify(`${srv.id} recovered!`, 'success');
+      renderServers();
+    }, 4000);
+  } else {
+    srv.status='online'; srv.load=5; srv.cpu=5;
+    addLog('success','RECOVER',`${srv.id} restored to online`);
+    renderServers();
+  }
+}
+
+function drainServer(srvId) {
+  const srv = state.servers.find(s=>s.id===srvId);
+  if (!srv||srv.status==='offline') return;
+  const target = state.servers.find(s=>s.id!==srvId && s.status==='online');
+  if (target) {
+    target.data = [...target.data, ...srv.data];
+    target.dataSize += srv.dataSize;
+    srv.data=[]; addLog('success','DRAIN',`${srv.id} gracefully drained → data moved to ${target.id}`);
+  }
+  srv.status='offline'; srv.connections=0;
+  addLog('warn','DRAIN',`${srv.id} taken offline (graceful drain complete)`);
+  renderServers();
+}
+
+// ═══════════════════════════════════════════════════
+//  RENDERING — SERVERS
+// ═══════════════════════════════════════════════════
+function loadColor(p) {
+  return p<50?'#00ff88':p<75?'#fbbf24':p<90?'#f97316':'#ef4444';
+}
+function renderServers() {
+  const g = document.getElementById('server-grid');
+  g.innerHTML = '';
+  state.servers.forEach((srv,i) => {
+    const lc = loadColor(srv.load);
+    const rtc = srv.responseTime<50?'var(--green)':srv.responseTime<120?'var(--orange)':'var(--red)';
+    const bc = {online:'badge-online',overloaded:'badge-overloaded',breached:'badge-breached',offline:'badge-offline',recovering:'badge-recovering'}[srv.status]||'badge-online';
+    const card = document.createElement('div');
+    card.className = `server-card ${srv.status}`;
+    card.innerHTML = `
+      <div class="server-header">
+        <div>
+          <div class="server-name">${srv.id}</div>
+          <div style="font-size:0.65rem;color:var(--muted)">${srv.ip}:${srv.port} | W:${srv.weight}</div>
+        </div>
+        <span class="server-badge ${bc}">${srv.status.toUpperCase()}</span>
+      </div>
+      <div class="server-stats">
+        <div class="s-stat"><div class="s-stat-val" style="color:${lc}">${srv.load.toFixed(0)}%</div><div class="s-stat-lbl">CPU Load</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--accent)">${srv.connections}</div><div class="s-stat-lbl">Active Conn</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:${rtc}">${srv.responseTime.toFixed(0)}ms</div><div class="s-stat-lbl">Resp Time</div></div>
+        <div class="s-stat"><div class="s-stat-val" style="color:var(--purple)">${srv.totalReqs}</div><div class="s-stat-lbl">Total Reqs</div></div>
+      </div>
+      <div class="load-bar-wrap">
+        <div class="load-bar-label"><span>Load</span><span style="color:${lc}">${srv.load.toFixed(1)}%</span></div>
+        <div class="load-bar-track"><div class="load-bar-fill" style="width:${srv.load}%;background:${lc}"></div></div>
+      </div>
+      <div class="load-bar-wrap">
+        <div class="load-bar-label"><span>Memory</span><span>${srv.memory.toFixed(1)}%</span></div>
+        <div class="load-bar-track"><div class="load-bar-fill" style="width:${srv.memory}%;background:#a855f7"></div></div>
+      </div>
+      <div class="server-data-badge">
+        💾 <span>${srv.dataSize} MB</span> | 🗂 Sessions: <span>${srv.data.length}</span>
+        ${srv.migratedData>0&&srv.migratedData<100?` | 📤 Evacuating: <span style="color:var(--purple)">${srv.migratedData.toFixed(0)}%</span>`:''}
+        ${srv.breachAttempts>0?` | 🔴 Breaches: <span style="color:var(--red)">${srv.breachAttempts}</span>`:''}
+      </div>
+      <div class="server-actions" style="margin-top:10px">
+        <button class="s-btn s-btn-breach" onclick="breachServerById('${srv.id}')" ${srv.status==='breached'||srv.status==='offline'?'disabled':''}>🔓 Breach</button>
+        <button class="s-btn s-btn-drain"  onclick="drainServer('${srv.id}')" ${srv.status==='offline'?'disabled':''}>🔻 Drain</button>
+        <button class="s-btn s-btn-restore" onclick="recoverServerById('${srv.id}')" ${srv.status==='online'?'disabled':''}>♻ Restore</button>
+      </div>`;
+    g.appendChild(card);
+  });
+}
+function breachServerById(id) { const s=state.servers.find(x=>x.id===id); if(s) breachServer(s); }
+function recoverServerById(id) { const s=state.servers.find(x=>x.id===id); if(s) recoverServer(s); }
+
+function renderMigrations() {
+  const panel = document.getElementById('migration-panel');
+  const list  = document.getElementById('migration-list');
+  if (!state.activeMigrations.length) { panel.style.display='none'; return; }
+  panel.style.display='block';
+  list.innerHTML = state.activeMigrations.map(m=>`
+    <div class="migration-item">
+      <div class="mig-dot"></div>
+      <span style="color:var(--red);font-weight:700">${m.src}</span>
+      <span style="color:var(--purple);font-size:1rem">━━▶</span>
+      <span style="color:var(--green);font-weight:700">${m.dst}</span>
+      <span style="color:var(--muted);margin-left:auto">${m.size} MB</span>
+      <div style="width:80px;background:#0d1624;border-radius:4px;height:6px;margin-left:8px">
+        <div style="width:${m.progress}%;height:100%;background:var(--purple);border-radius:4px;transition:width 0.25s"></div>
+      </div>
+      <span style="color:var(--purple);font-size:0.7rem;min-width:32px">${m.progress.toFixed(0)}%</span>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+//  TOPOLOGY
+// ═══════════════════════════════════════════════════
+function drawTopology() {
+  const canvas = document.getElementById('topology-canvas');
+  if (!canvas) return;
+  const W = canvas.offsetWidth || 800;
+  const H = 500;
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#050b14'; ctx.fillRect(0,0,W,H);
+
+  // Grid
+  ctx.strokeStyle='rgba(30,58,95,0.25)'; ctx.lineWidth=1;
+  for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+  const lbX=W/2, lbY=80;
+
+  // Internet bubble
+  ctx.fillStyle='#162032'; ctx.beginPath(); ctx.ellipse(lbX,25,72,18,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#7dd3fc'; ctx.font='bold 11px Segoe UI'; ctx.textAlign='center';
+  ctx.fillText('🌐 Internet Traffic', lbX, 30);
+
+  // Arrow: Internet → LB
+  drawArrow(ctx, lbX, 44, lbX, lbY-28, '#00d4ff', state.running);
+
+  // LB node
+  ctx.shadowColor='#00d4ff'; ctx.shadowBlur=20;
+  ctx.fillStyle='#0a4080'; ctx.strokeStyle='#00d4ff'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.roundRect(lbX-65,lbY-28,130,56,10); ctx.fill(); ctx.stroke();
+  ctx.shadowBlur=0;
+  ctx.fillStyle='#fff'; ctx.font='bold 13px Segoe UI'; ctx.fillText('⚖ Load Balancer', lbX, lbY-6);
+  ctx.fillStyle='#00d4ff'; ctx.font='10px Segoe UI';
+  ctx.fillText(state.algorithm.toUpperCase(), lbX, lbY+12);
+
+  // Servers
+  const srvs = state.servers;
+  const W2 = W-80;
+  const spacing = W2 / Math.max(srvs.length,1);
+  const srvY = 370;
+
+  srvs.forEach((srv,i) => {
+    const sx = 40 + spacing*i + spacing/2;
+    const lc = {online:'#00d4ff',overloaded:'#f59e0b',breached:'#ef4444',offline:'#374151',recovering:'#a855f7'}[srv.status]||'#00d4ff';
+    const animated = state.running && srv.status!=='offline';
+
+    // Migration line between servers
+    const mig = state.activeMigrations.find(m=>m.src===srv.id||m.dst===srv.id);
+    if (mig) {
+      const other = srvs.find(s=>s.id===(mig.src===srv.id?mig.dst:mig.src));
+      if (other) {
+        const oi = srvs.indexOf(other);
+        const ox = 40 + spacing*oi + spacing/2;
+        ctx.strokeStyle='#a855f7'; ctx.lineWidth=2;
+        ctx.setLineDash([6,4]); ctx.lineDashOffset = -(Date.now()/150)%24;
+        ctx.beginPath(); ctx.moveTo(sx,srvY-40); ctx.lineTo(ox,srvY-40); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle='#a855f7'; ctx.font='bold 10px Segoe UI'; ctx.textAlign='center';
+        ctx.fillText(`📦 ${mig.progress.toFixed(0)}%`, (sx+ox)/2, srvY-50);
+      }
+    }
+
+    drawArrow(ctx, lbX, lbY+28, sx, srvY-44, lc, animated);
+
+    // Server box
+    if (srv.status==='breached') { ctx.shadowColor='#ef4444'; ctx.shadowBlur=18; }
+    else if (srv.status==='online') { ctx.shadowColor='#00ff88'; ctx.shadowBlur=6; }
+    ctx.fillStyle = srv.status==='offline'?'#111827':'#1a2235';
+    ctx.strokeStyle = loadColor(srv.load); ctx.lineWidth=2;
+    ctx.beginPath(); ctx.roundRect(sx-55,srvY-44,110,88,8); ctx.fill(); ctx.stroke();
+    ctx.shadowBlur=0;
+
+    // Load bar inside
+    const bw=80, bx=sx-bw/2, by=srvY+22;
+    ctx.fillStyle='#0d1624'; ctx.fillRect(bx,by,bw,7);
+    ctx.fillStyle=loadColor(srv.load); ctx.fillRect(bx,by,bw*(srv.load/100),7);
+
+    ctx.fillStyle='#e2e8f0'; ctx.font='bold 11px Segoe UI'; ctx.textAlign='center';
+    ctx.fillText(srv.id, sx, srvY-24);
+    ctx.fillStyle=lc; ctx.font='9px Segoe UI';
+    ctx.fillText(srv.status.toUpperCase(), sx, srvY-12);
+    ctx.fillStyle='#94a3b8'; ctx.font='9px Segoe UI';
+    ctx.fillText(`${srv.load.toFixed(0)}% | ${srv.connections}c | ${srv.responseTime.toFixed(0)}ms`, sx, srvY+2);
+    ctx.fillText(`${srv.totalReqs} reqs | ${srv.dataSize}MB`, sx, srvY+14);
+  });
+
+  // Stats overlay
+  ctx.fillStyle='rgba(5,11,20,0.75)'; ctx.fillRect(8,8,165,74);
+  ctx.fillStyle='#64748b'; ctx.font='10px Segoe UI'; ctx.textAlign='left';
+  ['Total Requests: '+state.totalRequests, 'Algorithm: '+state.algorithm,
+   'Migrations: '+state.migrations, 'Security Events: '+state.securityEvents,
+   'Active Servers: '+state.servers.filter(s=>s.status==='online').length
+  ].forEach((t,i) => { ctx.fillStyle=i===3&&state.securityEvents>0?'#ef4444':'#94a3b8'; ctx.fillText(t,16,28+i*14); });
+}
+
+function drawArrow(ctx,x1,y1,x2,y2,color,animated) {
+  ctx.strokeStyle=color; ctx.lineWidth=2;
+  ctx.setLineDash(animated?[8,5]:[2,0]);
+  ctx.lineDashOffset = animated?(-(Date.now()/120)%26):0;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  ctx.setLineDash([]);
+  const a = Math.atan2(y2-y1,x2-x1);
+  ctx.fillStyle=color; ctx.beginPath();
+  ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-10*Math.cos(a-0.4), y2-10*Math.sin(a-0.4));
+  ctx.lineTo(x2-10*Math.cos(a+0.4), y2-10*Math.sin(a+0.4));
+  ctx.fill();
+}
+
+// ═══════════════════════════════════════════════════
+//  CHARTS
+// ═══════════════════════════════════════════════════
+const distHistory = [];
+
+function drawBarChart(id, labels, values, colors) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+  const W = canvas.offsetWidth||300, H = canvas.height||190;
+  canvas.width = W;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+  if (!values.length) return;
+  const max = Math.max(...values,1);
+  const bw = Math.min(38,(W-40)/values.length-6);
+  const gap = (W-40-bw*values.length)/(values.length+1);
+  const ch = H-40;
+  values.forEach((v,i) => {
+    const x=20+gap+i*(bw+gap), bh=(v/max)*(ch-10), y=ch-bh+5;
+    const gr=ctx.createLinearGradient(0,y,0,ch);
+    gr.addColorStop(0,colors[i%colors.length]);
+    gr.addColorStop(1,colors[i%colors.length]+'33');
+    ctx.fillStyle=gr; ctx.beginPath(); ctx.roundRect(x,y,bw,bh,4); ctx.fill();
+    ctx.fillStyle='#64748b'; ctx.font='9px Segoe UI'; ctx.textAlign='center';
+    ctx.fillText(labels[i],x+bw/2,H-6);
+    ctx.fillStyle=colors[i%colors.length]; ctx.font='bold 9px Segoe UI';
+    ctx.fillText(v.toFixed(0),x+bw/2,y-3);
+  });
+}
+
+function updateCharts() {
+  drawBarChart('chart-load',
+    state.servers.map(s=>s.id.replace('SRV-','S')),
+    state.servers.map(s=>s.load),
+    state.servers.map(s=>loadColor(s.load)));
+
+  drawBarChart('chart-resp',
+    state.servers.map(s=>s.id.replace('SRV-','S')),
+    state.servers.map(s=>s.responseTime),
+    state.servers.map(s=>s.responseTime<50?'#00ff88':s.responseTime<120?'#fbbf24':'#ef4444'));
+
+  drawBarChart('chart-sec',
+    state.servers.map(s=>s.id.replace('SRV-','S')),
+    state.servers.map(s=>s.breachAttempts),
+    state.servers.map(()=>'#ef4444'));
+
+  drawPieChart();
+  drawDistChart();
+}
+
+function drawPieChart() {
+  const canvas=document.getElementById('chart-pie'); if(!canvas) return;
+  const W=canvas.offsetWidth||300,H=canvas.height||190;
+  canvas.width=W; const ctx=canvas.getContext('2d'); ctx.clearRect(0,0,W,H);
+  const total=state.servers.reduce((s,x)=>s+x.totalReqs,0);
+  if(!total){ctx.fillStyle='#64748b';ctx.font='12px Segoe UI';ctx.textAlign='center';ctx.fillText('No data yet',W/2,H/2);return;}
+  const cx=W*0.34,cy=H/2,r=Math.min(cx,cy)-8;
+  let start=-Math.PI/2;
+  state.servers.forEach(srv=>{
+    if(!srv.totalReqs) return;
+    const sl=(srv.totalReqs/total)*Math.PI*2;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,start,start+sl);
+    ctx.fillStyle=srv.color; ctx.fill();
+    ctx.strokeStyle='#0a0e1a'; ctx.lineWidth=2; ctx.stroke();
+    start+=sl;
+  });
+  let ly=16;
+  state.servers.forEach(srv=>{
+    if(!srv.totalReqs)return;
+    ctx.fillStyle=srv.color; ctx.fillRect(W*0.7,ly,12,12);
+    ctx.fillStyle='#e2e8f0'; ctx.font='10px Segoe UI'; ctx.textAlign='left';
+    ctx.fillText(`${srv.id}: ${((srv.totalReqs/total)*100).toFixed(1)}%`,W*0.7+16,ly+10);
+    ly+=18;
+  });
+}
+
+function drawDistChart() {
+  if(state.running) {
+    distHistory.push(state.servers.map(s=>s.totalReqs));
+    if(distHistory.length>80) distHistory.shift();
+  }
+  const canvas=document.getElementById('chart-dist'); if(!canvas) return;
+  const W=canvas.offsetWidth||600, H=canvas.height||130;
+  canvas.width=W; const ctx=canvas.getContext('2d'); ctx.clearRect(0,0,W,H);
+  if(distHistory.length<2) return;
+  const max=Math.max(...distHistory.flat(),1);
+  state.servers.forEach((srv,si)=>{
+    ctx.beginPath();
+    distHistory.forEach((snap,ti)=>{
+      const x=(ti/(distHistory.length-1))*(W-20)+10;
+      const y=H-10-((snap[si]||0)/max)*(H-20);
+      ti===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    });
+    ctx.strokeStyle=srv.color; ctx.lineWidth=2; ctx.stroke();
+  });
+  ctx.textAlign='left';
+  state.servers.forEach((srv,i)=>{
+    ctx.fillStyle=srv.color; ctx.fillRect(10+i*100,4,10,10);
+    ctx.fillStyle='#94a3b8'; ctx.font='9px Segoe UI'; ctx.fillText(srv.id,24+i*100,13);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+//  COMPARISON BENCHMARK
+// ═══════════════════════════════════════════════════
+function runComparison() {
+  addLog('info','COMPARE','Benchmarking 6 algorithms with 1000 simulated requests each...');
+  const algos = ['roundrobin','leastconn','weighted','iphash','random','leastresponse'];
+  const N=1000;
+  const results={};
+  algos.forEach(algo=>{
+    const loads=state.servers.map(()=>0);
+    let ri=0;
+    for(let r=0;r<N;r++){
+      let idx=0;
+      switch(algo){
+        case 'roundrobin': idx=ri++%state.servers.length; break;
+        case 'leastconn':  idx=loads.indexOf(Math.min(...loads)); break;
+        case 'weighted': {
+          const pool=[];
+          state.servers.forEach((s,i)=>{for(let w=0;w<s.weight;w++)pool.push(i);});
+          idx=pool[Math.floor(Math.random()*pool.length)]; break;
+        }
+        case 'iphash': idx=(r*7+3)%state.servers.length; break;
+        case 'random': idx=Math.floor(Math.random()*state.servers.length); break;
+        case 'leastresponse': {
+          const rt=state.servers.map(s=>s.responseTime);
+          idx=rt.indexOf(Math.min(...rt)); break;
+        }
+      }
+      loads[idx]++;
+    }
+    const avg=loads.reduce((a,b)=>a+b,0)/loads.length;
+    const std=Math.sqrt(loads.reduce((s,v)=>s+(v-avg)**2,0)/loads.length);
+    const fairness=Math.max(0,100-(std/avg)*100);
+    results[algo]={
+      avgLoad:avg/N*100*state.servers.length,
+      avgResponse:state.servers.reduce((s,x)=>s+x.responseTime,0)/state.servers.length,
+      distribution:fairness, stdDev:std.toFixed(1),
+      maxLoad:Math.max(...loads), minLoad:Math.min(...loads),
+    };
+  });
+  renderComparison(results);
+  document.getElementById('comparison-chart-wrap').style.display='block';
+  drawComparisonChart(results);
+  addLog('success','COMPARE','Benchmark complete — results displayed');
+  // Switch to comparison tab
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelector('[data-tab="comparison"]').classList.add('active');
+  document.getElementById('tab-comparison').classList.add('active');
+}
+
+function renderComparison(results) {
+  const labels={roundrobin:'Round Robin',leastconn:'Least Connections',weighted:'Weighted RR',iphash:'IP Hash',random:'Random',leastresponse:'Least Resp Time'};
+  const best={
+    fair:Object.entries(results).sort((a,b)=>b[1].distribution-a[1].distribution)[0][0],
+    resp:Object.entries(results).sort((a,b)=>a[1].avgResponse-b[1].avgResponse)[0][0],
+  };
+  document.getElementById('comparison-grid').innerHTML = Object.entries(results).map(([a,r])=>`
+    <div class="algo-card" style="border-color:${a===best.fair?'var(--green)':a===best.resp?'var(--accent)':'var(--border)'}">
+      <h3 style="margin-bottom:4px">${labels[a]||a}</h3>
+      <div style="font-size:0.65rem;margin-bottom:12px">
+        ${a===best.fair?'<span style="color:var(--green)">🏆 Best Fairness</span>':''}
+        ${a===best.resp?'<span style="color:var(--accent)">⚡ Best Response</span>':''}
+      </div>
+      <div class="algo-metric"><span>Avg Response</span><span class="algo-metric-val" style="color:${r.avgResponse<60?'var(--green)':'var(--orange)'}">${r.avgResponse.toFixed(0)} ms</span></div>
+      <div class="algo-metric"><span>Fairness Score</span><span class="algo-metric-val">${r.distribution.toFixed(1)}%</span></div>
+      <div class="algo-metric"><span>Std Deviation</span><span class="algo-metric-val" style="color:var(--muted)">${r.stdDev}</span></div>
+      <div class="algo-metric"><span>Max Server</span><span class="algo-metric-val" style="color:var(--orange)">${r.maxLoad}</span></div>
+      <div class="algo-metric"><span>Min Server</span><span class="algo-metric-val">${r.minLoad}</span></div>
+      <div style="margin-top:10px">
+        <div style="font-size:0.62rem;color:var(--muted);margin-bottom:4px">FAIRNESS</div>
+        <div style="background:#0d1624;border-radius:4px;height:7px">
+          <div style="width:${r.distribution}%;height:100%;border-radius:4px;background:${r.distribution>80?'var(--green)':r.distribution>60?'var(--orange)':'var(--red)'}"></div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function drawComparisonChart(results) {
+  const canvas=document.getElementById('chart-comparison'); if(!canvas) return;
+  const W=canvas.offsetWidth||600, H=220;
+  canvas.width=W; canvas.height=H;
+  const ctx=canvas.getContext('2d'); ctx.clearRect(0,0,W,H);
+  const algos=Object.keys(results);
+  const mColors=['#00d4ff','#00ff88','#a855f7'];
+  const mLabels=['Avg Load','Fairness','Resp/2'];
+  const ch=H-45, bw=16, gapG=(W-40)/algos.length;
+  algos.forEach((a,ai)=>{
+    const r=results[a];
+    const vals=[Math.min(r.avgLoad,100), r.distribution, Math.min(r.avgResponse/2,100)];
+    vals.forEach((v,mi)=>{
+      const x=20+(ai*gapG)+(mi*(bw+3));
+      const bh=(v/100)*(ch-10), y=ch-bh+5;
+      ctx.fillStyle=mColors[mi]+'cc'; ctx.beginPath(); ctx.roundRect(x,y,bw,bh,3); ctx.fill();
+      ctx.fillStyle=mColors[mi]; ctx.font='bold 8px Segoe UI'; ctx.textAlign='center';
+      ctx.fillText(v.toFixed(0),x+bw/2,y-3);
+    });
+    ctx.fillStyle='#94a3b8'; ctx.font='9px Segoe UI'; ctx.textAlign='center';
+    ctx.fillText(a.substring(0,7),20+ai*gapG+bw+1,H-8);
+  });
+  mColors.forEach((c,i)=>{
+    ctx.fillStyle=c; ctx.fillRect(W-220+i*70,8,12,12);
+    ctx.fillStyle='#94a3b8'; ctx.font='9px Segoe UI'; ctx.textAlign='left';
+    ctx.fillText(mLabels[i],W-206+i*70,17);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+//  LOG
+// ═══════════════════════════════════════════════════
+function addLog(type,tag,msg) {
+  const time=new Date().toLocaleTimeString('en-US',{hour12:false});
+  state.logEntries.unshift({time,type,tag,msg});
+  if(state.logEntries.length>500) state.logEntries.pop();
+  if(document.querySelector('#tab-log.active')) renderLog();
+  document.getElementById('log-count').textContent=state.logEntries.length;
+}
+function renderLog() {
+  const tc={info:'tag-info',warn:'tag-warn',danger:'tag-danger',success:'tag-success',breach:'tag-breach',migrate:'tag-migrate'};
+  document.getElementById('log-container').innerHTML=state.logEntries.slice(0,120).map(e=>`
+    <div class="log-entry">
+      <span class="log-time">${e.time}</span>
+      <span class="log-tag ${tc[e.type]||'tag-info'}">${e.tag}</span>
+      <span class="log-msg">${e.msg}</span>
+    </div>`).join('');
+}
+function clearLog() { state.logEntries=[]; renderLog(); }
+
+// ═══════════════════════════════════════════════════
+//  NOTIFICATIONS
+// ═══════════════════════════════════════════════════
+function notify(msg,type='success') {
+  const area=document.getElementById('notif');
+  const el=document.createElement('div');
+  el.className=`notif-item notif-${type}`;
+  el.textContent=msg;
+  area.appendChild(el);
+  setTimeout(()=>el.remove(),3800);
+}
+
+// ═══════════════════════════════════════════════════
+//  MAIN LOOP
+// ═══════════════════════════════════════════════════
+function tick() {
+  const count = Math.ceil(state.rps/10) + Math.floor(Math.random()*state.burst);
+  for(let i=0;i<count;i++) sendRequest();
+  state.servers.forEach(srv=>{
+    srv.load    = Math.max(0,srv.load    - (0.3+Math.random()*0.5));
+    srv.cpu     = Math.max(0,srv.cpu     - 0.2);
+    srv.memory  = Math.max(5,srv.memory  - 0.05);
+    srv.uptime += 0.1;
+    srv.responseTime = Math.max(10, srv.responseTime+(Math.random()-0.5)*4);
+  });
+  document.getElementById('h-total-req').textContent = state.totalRequests;
+  document.getElementById('h-rps').textContent = (state.rps*state.burst*0.7).toFixed(0);
+  document.getElementById('h-active-srv').textContent = state.servers.filter(s=>s.status==='online').length;
+  document.getElementById('h-migrations').textContent = state.migrations;
+  const at = document.querySelector('.tab-content.active')?.id;
+  if(at==='tab-servers')   renderServers();
+  if(at==='tab-topology')  { /* handled by animation loop */ }
+  if(at==='tab-charts')    updateCharts();
+  renderMigrations();
+}
+
+// ═══════════════════════════════════════════════════
+//  INIT + EVENTS
+// ═══════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  initServers(4);
+  renderServers();
+  drawTopology();
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+      if(btn.dataset.tab==='topology') drawTopology();
+      if(btn.dataset.tab==='charts')   updateCharts();
+      if(btn.dataset.tab==='log')      renderLog();
+    });
+  });
+
+  // Traffic
+  document.getElementById('btn-start').addEventListener('click',()=>{
+    if(state.running) return;
+    state.running=true;
+    state.intervalId=setInterval(tick,100);
+    document.getElementById('btn-start').disabled=true;
+    document.getElementById('btn-stop').disabled=false;
+    addLog('success','TRAFFIC',`Traffic started — ${state.rps} req/s | algo: ${state.algorithm}`);
+    notify('▶ Traffic simulation started!','success');
+  });
+  document.getElementById('btn-stop').addEventListener('click',()=>{
+    state.running=false;
+    clearInterval(state.intervalId);
+    document.getElementById('btn-start').disabled=false;
+    document.getElementById('btn-stop').disabled=true;
+    addLog('warn','TRAFFIC','Traffic simulation stopped');
+    notify('⏹ Traffic stopped','warn');
+  });
+
+  // Algorithm
+  document.getElementById('algo-select').addEventListener('change',e=>{
+    state.algorithm=e.target.value; state.rrIndex=0;
+    document.getElementById('h-algo').textContent=e.target.value.toUpperCase();
+    addLog('info','ALGO',`Algorithm switched → ${e.target.value}`);
+    notify(`Algorithm: ${e.target.value}`,'success');
+  });
+
+  // Sliders
+  document.getElementById('rps-slider').addEventListener('input',e=>{
+    state.rps=+e.target.value;
+    document.getElementById('rps-val').textContent=`${state.rps} req/s`;
+  });
+  document.getElementById('burst-slider').addEventListener('input',e=>{
+    state.burst=+e.target.value;
+    document.getElementById('burst-val').textContent=e.target.value;
+  });
+  document.getElementById('threshold-slider').addEventListener('input',e=>{
+    state.threshold=+e.target.value;
+    document.getElementById('threshold-val').textContent=`${e.target.value}%`;
+  });
+  document.getElementById('srv-count').addEventListener('input',e=>{
+    document.getElementById('srv-count-val').textContent=e.target.value;
+  });
+
+  // Server controls
+  document.getElementById('btn-add-srv').addEventListener('click',()=>{
+    const ni=state.servers.length;
+    state.servers.push(createServer(ni));
+    addLog('success','SERVER',`SRV-${String(ni).padStart(2,'0')} provisioned and online`);
+    notify('✅ New server added!','success');
+    renderServers(); updateCharts();
+  });
+  document.getElementById('btn-drain-all').addEventListener('click',()=>{
+    state.servers.forEach(s=>{ if(s.status!=='offline'){s.load=0;s.connections=0;} });
+    addLog('warn','DRAIN','All servers drained to zero load');
+    notify('All servers drained','warn');
+    renderServers();
+  });
+
+  // Events
+  document.getElementById('btn-breach-rand').addEventListener('click',()=>{
+    const online=state.servers.filter(s=>s.status==='online'||s.status==='overloaded');
+    if(!online.length){notify('No online servers to breach','warn');return;}
+    breachServer(online[Math.floor(Math.random()*online.length)]);
+  });
+  document.getElementById('btn-overload-rand').addEventListener('click',()=>{
+    const n=Math.max(1,Math.floor(state.servers.length/2))*35;
+    for(let i=0;i<n;i++) sendRequest();
+    addLog('warn','SPIKE',`Traffic spike: ${n} requests burst-fired`);
+    notify(`📈 ${n} request spike injected!`,'warn');
+  });
+  document.getElementById('btn-recover-all').addEventListener('click',()=>{
+    state.servers.filter(s=>s.status!=='online').forEach(s=>recoverServer(s));
+    notify('🔄 Recovery initiated for all servers','purple');
+    addLog('info','RECOVER','Recovery sequence started for all non-online servers');
+  });
+  document.getElementById('btn-compare').addEventListener('click',runComparison);
+
+  // Topology continuous animation
+  setInterval(()=>{
+    if(document.querySelector('#tab-topology.active')) drawTopology();
+  }, 80);
+
+  // Charts periodic refresh
+  setInterval(()=>{
+    if(document.querySelector('#tab-charts.active')) updateCharts();
+  }, 600);
+
+  addLog('success','INIT','🚀 Enterprise Load Balancer Simulator initialized');
+  addLog('info','INFO','4 servers online | Press "Start Traffic" to begin simulation');
+  addLog('info','INFO','Use "Breach Random Server" to test security incident response');
+});
+</script>
+
+
+</body></html>
